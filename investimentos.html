@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Investimentos | AUVP Analítica</title>
+
+  <!-- Estilos globais e específicos da página de investimentos -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/investimentos.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- ====== CABEÇALHO ====== -->
+    <header>
+      <!-- Botão para abrir/fechar o menu lateral -->
+      <div id="menuBotao" class="menu-botao">☰</div>
+
+      <!-- Menu lateral de navegação -->
+      <nav id="menuLateral" class="menu-lateral">
+        <a href="index.html">Calculadora</a>
+        <a href="investimentos.html" class="active">Investimentos</a>
+      </nav>
+
+      <!-- Ícone decorativo ao lado do título -->
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="3" width="20" height="18" rx="3" fill="#0ea5a4" />
+      </svg>
+
+      <!-- Título principal da página -->
+      <div>
+        <h1>Buscador de Ações</h1>
+        <div class="muted">Pesquise ativos e veja recomendações populares.</div>
+      </div>
+    </header>
+    <!-- ====== FIM CABEÇALHO ====== -->
+
+
+    <!-- ====== ÁREA PRINCIPAL / BUSCADOR ====== -->
+    <div class="card">
+
+      <!-- Barra de pesquisa de ativos -->
+      <div class="search-bar">
+        <input id="campoBusca" type="text" placeholder="Pesquisar ativo (ex: PETR4, VALE3...)" />
+        <button id="botaoBuscar">🔍</button>
+      </div>
+
+      <!-- Seção com recomendações e lista de ações -->
+      <section class="recomendacoes">
+        <h2>Ações Recomendadas</h2>
+
+        <!-- Lista de ações preenchida dinamicamente via JS -->
+        <div id="listaAcoes" class="acoes-grid"></div>
+      </section>
+    </div>
+    <!-- ====== FIM ÁREA PRINCIPAL ====== -->
+
+  </div>
+
+  <!-- ====== SCRIPTS ====== -->
+  <script src="js/main.js"></script>
+  <script src="js/investimentos.js"></script>
+</body>
+</html>

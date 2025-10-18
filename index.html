@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Juros Compostos (Diários)</title>
+
+  <!-- Estilos principais e específicos da calculadora -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/calculadora.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- ====== CABEÇALHO ====== -->
+    <header>
+      <!-- Botão para abrir/fechar o menu lateral -->
+      <div id="menuBotao" class="menu-botao">☰</div>
+
+      <!-- Menu lateral de navegação -->
+      <nav id="menuLateral" class="menu-lateral">
+        <a href="index.html">Calculadora</a>
+        <a href="investimentos.html">Investimentos</a>
+      </nav>
+
+      <!-- Ícone decorativo ao lado do título -->
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="3" width="20" height="18" rx="3" fill="#0ea5a4" />
+      </svg>
+
+      <!-- Título principal da página -->
+      <div>
+        <h1>Calculadora de Juros Compostos</h1>
+        <div class="muted">Agora com capitalização diária e exibição mensal.</div>
+      </div>
+    </header>
+    <!-- ====== FIM CABEÇALHO ====== -->
+
+
+    <!-- ====== ÁREA PRINCIPAL / CALCULADORA ====== -->
+    <div class="card">
+      <div class="grid">
+        <!-- Campos de entrada de dados -->
+        <div>
+          <label>Quantia inicial (R$)</label>
+          <input id="quantiaInicial" type="number" min="0" step="0.01" value="1000" />
+        </div>
+
+        <div>
+          <label>Aporte mensal (R$)</label>
+          <input id="aporteMensal" type="number" min="0" step="0.01" value="100" />
+        </div>
+
+        <div>
+          <label>Taxa anual (%)</label>
+          <input id="taxaAnual" type="number" min="0" step="0.01" value="8" />
+        </div>
+
+        <div>
+          <label>Período (anos)</label>
+          <input id="anos" type="number" min="0" max="200" step="1" value="10" />
+        </div>
+
+        <!-- Botões de ação -->
+        <div class="full" style="display:flex;gap:10px;justify-content:flex-end">
+          <button id="botaoCalcular">Calcular</button>
+          <button id="botaoLimpar"
+            style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit">Limpar</button>
+        </div>
+      </div>
+
+      <!-- ====== RESULTADOS ====== -->
+      <div id="resultado" style="margin-top:14px;display:none">
+        <div class="result">
+          <div>
+            <div class="muted">Valor final estimado</div>
+            <div class="big" id="valorFinal">R$ 0,00</div>
+          </div>
+
+          <div>
+            <div class="muted">Total investido</div>
+            <div id="totalInvestido" class="big">R$ 0,00</div>
+          </div>
+
+          <div>
+            <div class="muted">Juros gerados</div>
+            <div id="jurosGerados" class="big">R$ 0,00</div>
+          </div>
+        </div>
+
+        <!-- Alternar exibição da tabela detalhada -->
+        <div class="tog">
+          <label style="align-self:center">Mostrar tabela mensal</label>
+          <input id="mostrarTabela" type="checkbox" />
+        </div>
+
+        <!-- Tabela gerada dinamicamente via JavaScript -->
+        <div id="areaTabela"></div>
+
+        <!-- Nota explicativa sobre o cálculo -->
+        <div class="note">
+          Observação: os cálculos de juros são de capitalizações diárias e aportes ocorrentes ao fim de cada mês.
+        </div>
+      </div>
+      <!-- ====== FIM RESULTADOS ====== -->
+    </div>
+    <!-- ====== FIM ÁREA PRINCIPAL ====== -->
+  </div>
+
+  <!-- ====== SCRIPTS ====== -->
+  <script src="js/main.js"></script>
+  <script src="js/calculadora.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Detalhes da Ação</title>
+
+  <!-- Estilos globais e específicos da seção de investimentos -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/investimentos.css" />
+</head>
+
+<body>
+  <!-- ====== CONTAINER PRINCIPAL ====== -->
+  <div class="container-detalhes">
+
+    <!-- Botão para retornar à página anterior -->
+    <button onclick="window.history.back()" class="voltar-btn">← Voltar</button>
+
+    <!-- Área onde os detalhes da ação serão carregados dinamicamente -->
+    <div id="detalhesAcao">Carregando informações...</div>
+
+  </div>
+  <!-- ====== FIM CONTAINER ====== -->
+
+
+  <!-- ====== SCRIPT DE LÓGICA ====== -->
+  <!-- Responsável por buscar e exibir as informações da ação selecionada -->
+  <script src="js/detalhes.js"></script>
+</body>
+</html>

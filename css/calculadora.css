@@ -1,0 +1,153 @@
+/* ============================================================
+   ======== ESTILO GERAL DO CABEÇALHO ========
+   ============================================================ */
+
+/* Define a estrutura do header (título + ícones, por exemplo) */
+header {
+  display: flex;              /* Alinha os elementos lado a lado */
+  align-items: center;        /* Centraliza verticalmente */
+  gap: 16px;                  /* Espaçamento entre os itens */
+  margin-bottom: 18px;        /* Espaço inferior do cabeçalho */
+}
+
+/* Define o tamanho do título principal */
+h1 {
+  font-size: 20px;
+}
+
+
+/* ============================================================
+   ======== LAYOUT EM GRADE ========
+   ============================================================ */
+
+/* Define um layout de 2 colunas para inputs e campos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colunas de tamanho igual */
+  gap: 12px;                              /* Espaço entre os campos */
+}
+
+/* Campo ou seção que ocupa toda a largura da grid */
+.full {
+  grid-column: 1 / -1; /* Faz o elemento ocupar as 2 colunas */
+}
+
+
+/* ============================================================
+   ======== CAMPOS E LABELS ========
+   ============================================================ */
+
+/* Estilo dos rótulos dos campos */
+label {
+  font-size: 13px;
+  color: var(--muted);     /* Usa a cor de texto secundária definida no tema */
+  display: block;          /* Ocupa a linha toda */
+  margin-bottom: 6px;      /* Espaço entre o label e o input */
+}
+
+/* Campos numéricos e de texto */
+input[type="number"],
+input[type="text"] {
+  width: 100%;                                /* Preenche toda a largura */
+  padding: 10px;                              /* Espaçamento interno */
+  border-radius: 8px;                         /* Cantos arredondados */
+  border: 1px solid rgba(255, 255, 255, 0.06);/* Borda discreta */
+  background: transparent;                    /* Fundo transparente */
+  color: inherit;                             /* Herda a cor do texto */
+}
+
+
+/* ============================================================
+   ======== ÁREA DE RESULTADO ========
+   ============================================================ */
+
+/* Container principal dos resultados (valores finais, etc.) */
+.result {
+  display: flex;
+  gap: 12px;                /* Espaço entre os elementos */
+  align-items: center;      /* Alinhamento vertical */
+  justify-content: space-between; /* Distribui os elementos */
+  margin-top: 12px;         /* Espaçamento superior */
+}
+
+/* Estilo usado para valores destacados (como total ou lucro) */
+.big {
+  font-size: 20px;
+  font-weight: 700;         /* Negrito */
+}
+
+
+/* ============================================================
+   ======== OPÇÕES E TOGGLE ========
+   ============================================================ */
+
+/* Container para checkbox ou botões de alternância */
+.tog {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+
+/* ============================================================
+   ======== TABELA DE RESULTADOS ========
+   ============================================================ */
+
+/* Área onde a tabela aparece */
+#areaTabela {
+  margin-top: 12px;
+  max-height: 400px;                     /* Define altura máxima com rolagem */
+  overflow-y: auto;                      /* Adiciona scroll vertical */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* Estilo básico da tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;  /* Remove espaçamento entre células */
+}
+
+/* Estilo das células e cabeçalhos */
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.03); /* Linha sutil de separação */
+  text-align: right;  /* Alinha os números à direita */
+}
+
+/* Estilo do cabeçalho da tabela */
+th {
+  text-align: left;      /* Cabeçalhos alinhados à esquerda */
+  color: var(--muted);   /* Cor mais suave */
+  font-size: 13px;
+}
+
+
+/* ============================================================
+   ======== NOTAS E INFORMAÇÕES ADICIONAIS ========
+   ============================================================ */
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+
+/* ============================================================
+   ======== RESPONSIVIDADE ========
+   ============================================================ */
+
+/* Ajustes para telas menores (como celulares) */
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;  /* Muda para uma coluna única */
+  }
+
+  .result {
+    flex-direction: column;      /* Empilha os elementos verticalmente */
+    align-items: flex-start;     /* Alinha à esquerda */
+  }
+}

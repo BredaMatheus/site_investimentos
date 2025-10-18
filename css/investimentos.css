@@ -1,0 +1,163 @@
+/* === ÁREA DE PESQUISA (Search Bar) === */
+.search-bar {
+  display: flex; /* organiza os elementos (input e botão) lado a lado */
+  justify-content: center; /* centraliza horizontalmente */
+  gap: 10px; /* espaço entre input e botão */
+  margin-bottom: 20px; /* separação abaixo da barra de busca */
+}
+
+.search-bar input {
+  flex: 1; /* ocupa todo o espaço disponível */
+  padding: 12px; /* espaçamento interno */
+  border: none; /* remove a borda padrão */
+  border-radius: 8px; /* cantos arredondados */
+  background: rgba(255, 255, 255, 0.05); /* fundo levemente transparente */
+  color: #fff; /* texto branco */
+}
+
+.search-bar button {
+  background: var(--accent); /* usa a cor principal definida na raiz */
+  border: none; /* sem borda */
+  border-radius: 8px; /* cantos arredondados */
+  padding: 0 18px; /* espaçamento interno lateral */
+  cursor: pointer; /* muda o cursor para indicar clique */
+  color: #fff; /* texto branco */
+  font-weight: 500; /* texto seminegrito */
+  transition: 0.2s; /* suaviza o efeito de hover */
+}
+
+.search-bar button:hover {
+  opacity: 0.9; /* leve escurecimento ao passar o mouse */
+}
+
+/* === SEÇÃO DE RECOMENDAÇÕES DE AÇÕES === */
+.recomendacoes {
+  margin-top: 24px; /* espaço acima da seção */
+}
+
+.recomendacoes h2 {
+  color: var(--accent); /* título destacado com a cor de destaque */
+  margin-bottom: 12px; /* separação do título e os cards */
+}
+
+/* === CARTÕES DE AÇÕES RECOMENDADAS === */
+.acao-card {
+  position: relative; /* permite posicionar o tooltip relativo ao card */
+  display: flex; /* organiza elementos verticalmente */
+  flex-direction: column;
+  align-items: center; /* centraliza horizontalmente */
+  justify-content: flex-start; /* começa do topo */
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03); /* leve fundo translúcido */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* borda sutil */
+  border-radius: 10px; /* cantos arredondados */
+  padding: 14px;
+  width: 150px; /* largura fixa */
+  height: 180px; /* altura fixa */
+  box-sizing: border-box; /* inclui bordas no cálculo total */
+  transition: transform 0.2s ease, border-color 0.2s; /* animação suave */
+  cursor: pointer; /* indica que é clicável */
+  overflow: visible; /* permite que o tooltip apareça fora do card */
+}
+
+/* efeito de destaque ao passar o mouse */
+.acao-card:hover {
+  transform: scale(1.05); /* aumenta levemente o tamanho */
+  border-color: var(--primary); /* muda a cor da borda */
+}
+
+/* logotipo dentro do card */
+.acao-logo {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 8px;
+  object-fit: contain; /* mantém proporções sem cortar a imagem */
+}
+
+/* código da ação (ex: PETR4) */
+.acao-card h3 {
+  font-size: 16px;
+  color: var(--primary);
+  margin: 6px 0 4px 0;
+}
+
+/* nome completo da empresa */
+.acao-nome {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.2;
+  overflow: hidden; /* corta texto que ultrapassa */
+  text-overflow: ellipsis; /* adiciona “...” se ultrapassar */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* limita a 2 linhas */
+  line-clamp: 2; /* compatibilidade com outros navegadores */
+  -webkit-box-orient: vertical;
+}
+
+/* grid que organiza os cartões */
+.acoes-grid {
+  display: flex;
+  flex-wrap: wrap; /* permite quebrar linha */
+  justify-content: center;
+  gap: 16px; /* espaço entre os cards */
+}
+
+/* === TOOLTIP (balão de dica ao passar o mouse) === */
+.tooltip {
+  visibility: hidden; /* inicialmente invisível */
+  opacity: 0;
+  position: absolute;
+  bottom: 110%; /* aparece acima do card */
+  left: 50%;
+  transform: translateX(-50%); /* centraliza o tooltip */
+  background-color: rgba(0, 0, 0, 0.85); /* fundo escuro */
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap; /* impede quebra de linha */
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 10; /* garante que fique sobre os outros elementos */
+}
+
+/* mostra o tooltip ao passar o mouse */
+.acao-card:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* === PÁGINA DE DETALHES DA AÇÃO === */
+.container-detalhes {
+  padding: 40px;
+  text-align: center;
+  color: #fff;
+}
+
+/* botão de voltar */
+.voltar-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+/* card que mostra as informações detalhadas */
+.detalhes-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 30px;
+  display: inline-block;
+  text-align: left;
+  max-width: 400px;
+}
+
+/* logo maior na tela de detalhes */
+.acao-logo-grande {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}

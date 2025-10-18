@@ -1,0 +1,134 @@
+/* ==========================
+   VARIÁVEIS DE TEMA (root)
+   ========================== */
+:root {
+  --bg: #0f1724;        /* cor de fundo principal da página */
+  --card: #0b1220;      /* cor base para cartões e painéis */
+  --accent: #0ea5a4;    /* cor de destaque (botões, títulos etc.) */
+  --muted: #94a3b8;     /* cor para textos secundários */
+  color-scheme: dark;   /* indica que o tema é escuro */
+}
+
+/* ==========================
+   REGRAS GERAIS
+   ========================== */
+* {
+  box-sizing: border-box; /* inclui padding e borda no cálculo total dos elementos */
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial; /* fontes modernas e seguras */
+  background: linear-gradient(180deg, #071021 0%, #081226 60%); /* gradiente de fundo */
+  color: #e6eef6; /* cor padrão do texto */
+  margin: 0;
+  padding: 24px;
+}
+
+/* centraliza o conteúdo e define uma largura máxima */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* remove margens dos títulos e define cor branca */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: #fff;
+}
+
+/* ==========================
+   BOTÕES GERAIS
+   ========================== */
+button {
+  background: var(--accent); /* cor principal */
+  border: none;
+  padding: 10px 14px; /* espaçamento interno */
+  border-radius: 10px; /* cantos arredondados */
+  color: #022; /* cor do texto escura para contraste */
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s; /* suaviza mudança de cor */
+}
+
+/* efeito de hover para botões */
+button:hover {
+  background: #12c1bf; /* tom mais claro do destaque */
+}
+
+/* ==========================
+   MENU LATERAL (hambúrguer)
+   ========================== */
+
+/* botão do menu (ícone hambúrguer no canto superior direito) */
+#menuBotao {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1000; /* fica acima de tudo */
+}
+
+/* linhas do ícone hambúrguer */
+#menuBotao div {
+  width: 28px;
+  height: 3px;
+  background-color: var(--accent);
+  margin: 5px 0;
+  transition: 0.3s; /* suaviza animação (caso seja animado depois) */
+}
+
+/* menu lateral escondido por padrão */
+#menuLateral {
+  position: fixed;
+  top: 0;
+  right: -250px; /* fica fora da tela até ser ativado */
+  width: 250px;
+  height: 100%;
+  background: rgba(15, 23, 36, 0.97); /* fundo semi-transparente */
+  backdrop-filter: blur(10px); /* efeito de desfoque de fundo */
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.4); /* sombra lateral */
+  transition: right 0.3s; /* animação suave ao abrir/fechar */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* espaçamento entre links */
+  z-index: 999;
+}
+
+/* quando a classe “ativo” é adicionada, o menu desliza para dentro da tela */
+#menuLateral.ativo {
+  right: 0;
+}
+
+/* estilo dos links do menu */
+#menuLateral a {
+  color: #e6eef6;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05); /* linha discreta */
+}
+
+/* muda a cor ao passar o mouse */
+#menuLateral a:hover {
+  color: var(--accent);
+}
+
+/* ==========================
+   CLASSES UTILITÁRIAS
+   ========================== */
+
+/* texto com cor neutra */
+.muted {
+  color: var(--muted);
+}
+
+/* cartão genérico usado em diversas seções */
+.card {
+  background: rgba(255, 255, 255, 0.03); /* fundo translúcido */
+  border-radius: 12px; /* cantos arredondados */
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6); /* sombra suave */
+  padding: 18px;
+}
